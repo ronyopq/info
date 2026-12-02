@@ -19,8 +19,8 @@ type ThemeCtx = {
 
 const Ctx = createContext<ThemeCtx | null>(null);
 
-const STAGGER = 180; // gentle top-to-bottom cascade (ms)
-const GLIDE_DURATION = 2200; // matches 2.1s CSS color transition
+const GLIDE_DURATION = 560; // smooth, responsive whole-page theme transition
+const TRANSITION_CLEANUP = 80;
 
 function readInitial(): Mode {
   if (typeof document === "undefined") return "light";
@@ -70,59 +70,30 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     clearTimers();
     const html = document.documentElement;
     const parts = Array.from(document.querySelectorAll<HTMLElement>("header, main > *, footer"));
-
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Remove any temporary section-level theme pins so every part inherits
+    // the same palette from <html> and changes at the same time.
+    parts.forEach((el) => el.removeAttribute("data-theme"));
+
     if (reduce) {
       html.classList.remove("theme-gliding");
       html.setAttribute("data-theme", next);
-      parts.forEach((el) => el.removeAttribute("data-theme"));
+      setTransitioning(false);
       return;
     }
 
     setTransitioning(true);
-
-    // Pin each part at its current theme before starting the smooth cascade
-    parts.forEach((el) => {
-      if (!el.getAttribute("data-theme")) {
-        el.setAttribute("data-theme", prev);
-      }
-    });
     html.classList.add("theme-gliding");
-    void html.offsetWidth; // flush styles so transitions engage cleanly
+    void html.offsetWidth; // establish the starting palette before changing it
+    html.setAttribute("data-theme", next);
 
-    const vh = window.innerHeight;
-    let step = 0;
-    parts.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      const visible = r.bottom > -40 && r.top < vh + 40 && r.height > 2;
-      if (!visible) {
-        el.setAttribute("data-theme", next);
-        return;
-      }
-      const delay = step * STAGGER;
-      step += 1;
-      timers.current.push(
-        window.setTimeout(() => {
-          el.setAttribute("data-theme", next);
-        }, delay)
-      );
-    });
-
-    // Update root smoothly too for body/scrollbar/portals
     timers.current.push(
       window.setTimeout(() => {
-        html.setAttribute("data-theme", next);
-      }, 60)
-    );
-
-    const total = Math.max(step - 1, 0) * STAGGER + GLIDE_DURATION + 120;
-    timers.current.push(
-      window.setTimeout(() => {
-        html.setAttribute("data-theme", next);
-        parts.forEach((el) => el.removeAttribute("data-theme"));
         html.classList.remove("theme-gliding");
         setTransitioning(false);
-      }, total)
+        timers.current = [];
+      }, GLIDE_DURATION + TRANSITION_CLEANUP)
     );
   }, [allowVisitorTheme]);
 
