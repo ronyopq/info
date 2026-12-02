@@ -3,9 +3,11 @@ import { PortfolioProvider } from "@/content/PortfolioProvider";
 import { SiteConfigProvider } from "@/config/SiteConfigProvider";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Benefits from "@/components/Benefits";
+import RecruiterSnapshot from "@/components/RecruiterSnapshot";
+import Features from "@/components/Features";
 import CaseStudies from "@/components/CaseStudies";
+import Benefits from "@/components/Benefits";
+import Background from "@/components/Background";
 import Cta from "@/components/CTA";
 import Footer from "@/components/Footer";
 import AmbientBackdrop from "@/components/AmbientBackdrop";
@@ -19,9 +21,11 @@ function PortfolioShell() {
         <Navbar />
         <main id="main" className="relative z-10">
           <Hero />
-          <About />
+          <RecruiterSnapshot />
+          <Features />
           <Benefits />
           <CaseStudies />
+          <Background />
           <Cta />
         </main>
         <Footer />
