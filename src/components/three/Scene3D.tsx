@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useInView } from "@/hooks/useInView";
 import { cn } from "@/utils/cn";
 import { useTheme, type Mode } from "@/theme/ThemeProvider";
 
@@ -308,7 +307,8 @@ function Shards({ motion, pal }: { motion: boolean; pal: Palette }) {
 }
 
 export default function Scene3D({ className }: { className?: string }) {
-  const { ref, inView } = useInView<HTMLDivElement>();
+  const sceneRef = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(false);
   const { mode } = useTheme();
   const input = useRef<Input>({ drag: 0, x: 0, y: 0 });
   const dragging = useRef(false);
@@ -326,14 +326,33 @@ export default function Scene3D({ className }: { className?: string }) {
   }, []);
 
   useEffect(() => {
-    if (!motion) return;
+    if (!motion) {
+      setInView(false);
+      return;
+    }
+    const element = sceneRef.current;
+    if (!element) return;
+    if (!("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => setInView(entries.some((entry) => entry.isIntersecting)),
+      { rootMargin: "120px" }
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [motion]);
+
+  useEffect(() => {
+    if (!motion || !inView) return;
     const onMove = (e: PointerEvent) => {
       input.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       input.current.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [motion]);
+  }, [motion, inView]);
 
   const offset = useMemo(
     () => (typeof window !== "undefined" && window.innerWidth >= 1024 ? 2.3 : 0),
@@ -349,7 +368,7 @@ export default function Scene3D({ className }: { className?: string }) {
 
   return (
     <div
-      ref={ref}
+      ref={sceneRef}
       aria-hidden
       onPointerDown={(e) => {
         dragging.current = true;
