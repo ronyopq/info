@@ -44,7 +44,7 @@ export default function Faq() {
       <div className="mx-auto w-full max-w-3xl px-5 sm:px-8">
         <SectionHeading
           id="faq-heading"
-          eyebrow="08 · Professional FAQ"
+          eyebrow="09 · Professional FAQ"
           title={
             <>
               Quick answers for <span className="text-zinc-400">recruiters & partners</span>

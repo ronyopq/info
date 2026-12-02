@@ -34,7 +34,7 @@ export default function Education() {
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="education-heading"
-          eyebrow="07 · Education & references"
+          eyebrow="08 · Education & references"
           title={
             <>
               Management education, <span className="text-zinc-400">development practice</span>

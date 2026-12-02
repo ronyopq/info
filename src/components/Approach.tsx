@@ -45,7 +45,7 @@ export default function Approach() {
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="approach-heading"
-          eyebrow="05 · Working approach"
+          eyebrow="06 · Working approach"
           title={
             <>
               From field evidence <span className="text-zinc-400">to shared action</span>

@@ -38,6 +38,8 @@ const SECTIONS: [string, string][] = [
   ["Home", "#top"],
   ["Core expertise", "#expertise"],
   ["Selected programmes", "#programmes"],
+  ["Selected case studies", "#case-studies"],
+  ["Selected work & deliverables", "#selected-work"],
   ["Insights & stories", "#insights"],
   ["Professional experience", "#experience"],
   ["Working approach", "#approach"],

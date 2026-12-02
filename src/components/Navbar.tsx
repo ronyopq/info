@@ -10,6 +10,8 @@ import { IconArrowUpRight, IconClose, IconCommand, IconMenu, IconMoon, IconSun }
 const LINKS = [
   { label: "Expertise", href: "#expertise" },
   { label: "Programmes", href: "#programmes" },
+  { label: "Case studies", href: "#case-studies" },
+  { label: "Selected work", href: "#selected-work" },
   { label: "Insights", href: "#insights" },
   { label: "Experience", href: "#experience" },
   { label: "Approach", href: "#approach" },
@@ -99,7 +101,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-0.5 lg:flex">
+        <ul className="hidden items-center gap-0.5 xl:flex">
           {LINKS.map((l) => {
             const isActive = active === l.href;
             return (
@@ -163,7 +165,7 @@ export default function Navbar() {
           </button>
           <a
             href="#contact"
-            className="btn-shine group hidden items-center gap-2 bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 lg:inline-flex"
+            className="btn-shine group hidden items-center gap-2 bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 xl:inline-flex"
           >
             <RollText className="[&_.hover-roll-clone]:!text-white">Contact</RollText>
             <IconArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -174,7 +176,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            className="hover-curtain flex h-10 w-10 items-center justify-center border border-zinc-200 bg-white text-zinc-700 lg:hidden"
+            className="hover-curtain flex h-10 w-10 items-center justify-center border border-zinc-200 bg-white text-zinc-700 xl:hidden"
           >
             {open ? <IconClose className="h-5 w-5" /> : <IconMenu className="h-5 w-5" />}
           </button>

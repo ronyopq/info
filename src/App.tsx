@@ -3,6 +3,9 @@ import { SiteConfigProvider, useSiteConfig } from "@/config/SiteConfigProvider";
 import { PortfolioProvider } from "@/content/PortfolioProvider";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import RecruiterSnapshot from "@/components/RecruiterSnapshot";
+import CaseStudies from "@/components/CaseStudies";
+import WorkGallery from "@/components/WorkGallery";
 import SocialProof from "@/components/SocialProof";
 import Features from "@/components/Features";
 import Showcase from "@/components/Showcase";
@@ -39,10 +42,15 @@ function PortfolioShell() {
           {config.features.pullCord && <PullCord />}
           <main id="main" className="relative z-10">
             <Hero />
+            <RecruiterSnapshot />
             {show("impact") && <SocialProof />}
             {show("expertise") && <Features />}
             <Divider />
             {show("programmes") && <Showcase />}
+            <Divider />
+            {show("caseStudies") && <CaseStudies />}
+            <Divider />
+            {show("selectedWork") && <WorkGallery />}
             <Divider />
             {show("insights") && config.features.insights && <Insights />}
             <Divider />

@@ -9,7 +9,7 @@ export type SiteConfig = {
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   features: { hero3d: true, ambientText: true, pullCord: false, backToTop: true, commandPalette: true, shareButtons: true, insights: true, publicContact: true, publicAnalytics: false },
-  visibility: { impact: true, expertise: true, programmes: true, insights: true, experience: true, approach: true, tools: true, education: true, faqs: true, contact: true },
+  visibility: { impact: true, expertise: true, programmes: true, caseStudies: true, selectedWork: true, insights: true, experience: true, approach: true, tools: true, education: true, faqs: true, contact: true },
   theme: { defaultMode: "light", allowVisitorTheme: true, density: "comfortable", contentWidth: "wide", showGrid: true },
   branding: { monogram: "NA", shortName: "Nure Alam", tagline: "MEAL · Media · Strategic Communication", footerNote: "Evidence · Voice · Action" },
 };
