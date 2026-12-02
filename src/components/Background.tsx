@@ -1,7 +1,7 @@
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 import { usePortfolio } from "@/content/PortfolioProvider";
-import { IconCheck, IconGlobe, IconLayers, IconUsers, IconBriefcase } from "./icons";
+import { IconGlobe, IconLayers, IconUsers, IconBriefcase } from "./icons";
 
 const ICONS = {
   layers: IconLayers,
