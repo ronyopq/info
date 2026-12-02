@@ -135,7 +135,22 @@ export default function Navbar() {
             title={isDark ? "Switch to light theme" : "Switch to dark theme"}
             className="hover-curtain flex h-9 w-9 items-center justify-center border border-zinc-200 bg-white text-zinc-600 transition-colors hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-500"
           >
-            {isDark ? <IconSun className="h-4 w-4" /> : <IconMoon className="h-4 w-4" />}
+            <span className="relative flex h-4 w-4 items-center justify-center">
+              <IconSun
+                aria-hidden="true"
+                className={cn(
+                  "absolute h-4 w-4 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  isDark ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-75 opacity-0"
+                )}
+              />
+              <IconMoon
+                aria-hidden="true"
+                className={cn(
+                  "absolute h-4 w-4 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  isDark ? "rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"
+                )}
+              />
+            </span>
           </button>
           <button
             type="button"
