@@ -8,7 +8,7 @@
       name="description"
       content="Development-sector professional with 10+ years of experience in MEAL, field research, programme coordination, humanitarian response, media and strategic communication across Bangladesh."
     />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#070a12" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://ronyopq.github.io/info/" />
     <meta property="og:title" content="Nure Alam Siddiqi | MEAL, Media &amp; Strategic Communication" />
@@ -28,12 +28,11 @@
     />
     <script>
       (function () {
-        var m = "light";
+        var m = "midnight";
         try {
-          m = localStorage.getItem("rs-theme") ||
-            (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          m = localStorage.getItem("rs-theme") || "midnight";
         } catch (e) {}
-        if (["light", "paper", "dark", "midnight"].indexOf(m) < 0) m = "light";
+        if (["light", "paper", "dark", "midnight"].indexOf(m) < 0) m = "midnight";
         document.documentElement.setAttribute("data-theme", m);
         var themeColors = {
           light: "#ffffff",

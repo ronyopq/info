@@ -15,7 +15,7 @@ import AmbientBackdrop from "@/components/AmbientBackdrop";
 function PortfolioShell() {
   return (
     <PortfolioProvider>
-      <div className="relative min-h-screen overflow-x-clip font-sans text-zinc-600">
+      <div className="game-shell relative min-h-screen overflow-x-clip font-sans text-zinc-600">
         <a href="#main" className="skip-link">Skip to content</a>
         <AmbientBackdrop />
         <Navbar />
