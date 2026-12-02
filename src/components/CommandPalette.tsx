@@ -220,7 +220,7 @@ export default function CommandPalette() {
     if (e.key === "Tab") {
       const focusable = Array.from(
         e.currentTarget.querySelectorAll<HTMLElement>(
-          'input:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+          'input:not([disabled]):not([tabindex="-1"]), button:not([disabled]):not([tabindex="-1"]), a[href]:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])'
         )
       ).filter((element) => element.getClientRects().length > 0);
       const first = focusable[0];
