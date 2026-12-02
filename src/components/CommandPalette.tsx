@@ -217,6 +217,28 @@ export default function CommandPalette() {
   if (!open) return null;
 
   const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Tab") {
+      const focusable = Array.from(
+        e.currentTarget.querySelectorAll<HTMLElement>(
+          'input:not([disabled]), button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => element.getClientRects().length > 0);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (!first || !last) {
+        e.preventDefault();
+        return;
+      }
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+      return;
+    }
     if (e.key === "Escape") {
       e.preventDefault();
       close();
