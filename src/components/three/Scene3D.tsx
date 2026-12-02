@@ -344,6 +344,9 @@ export default function Scene3D({ className }: { className?: string }) {
     []
   );
 
+  // The visual is decorative; omit WebGL entirely for reduced-motion users.
+  if (!motion) return null;
+
   return (
     <div
       ref={ref}
