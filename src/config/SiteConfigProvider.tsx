@@ -23,12 +23,22 @@ export function SiteConfigProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.density = config.theme.density;
     document.documentElement.dataset.contentWidth = config.theme.contentWidth;
     document.documentElement.dataset.showGrid = String(config.theme.showGrid);
-    if (!config.theme.allowVisitorTheme) document.documentElement.dataset.theme = config.theme.defaultMode;
-    else {
-      try {
-        if (!localStorage.getItem("rs-theme")) document.documentElement.dataset.theme = config.theme.defaultMode;
-      } catch {
-        document.documentElement.dataset.theme = config.theme.defaultMode;
+    if (!config.theme.allowVisitorTheme) {
+      document.documentElement.dataset.theme = config.theme.defaultMode;
+    } else {
+      // index.html has already selected the saved or system-preferred theme.
+      // Keep that value in sync with ThemeProvider instead of overwriting it
+      // with the configured default during hydration.
+      const currentMode = document.documentElement.dataset.theme;
+      const validModes = ["light", "paper", "dark", "midnight"];
+      if (!validModes.includes(currentMode ?? "")) {
+        try {
+          const savedMode = localStorage.getItem("rs-theme");
+          document.documentElement.dataset.theme =
+            savedMode && validModes.includes(savedMode) ? savedMode : config.theme.defaultMode;
+        } catch {
+          document.documentElement.dataset.theme = config.theme.defaultMode;
+        }
       }
     }
   }, []);
