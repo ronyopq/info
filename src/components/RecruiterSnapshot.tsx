@@ -13,26 +13,27 @@ export default function RecruiterSnapshot() {
 
   return (
     <section
-      id="recruiter-snapshot"
-      aria-labelledby="recruiter-snapshot-heading"
-      className="relative border-b border-zinc-200 bg-zinc-50 py-10 sm:py-14"
+      id="about"
+      aria-labelledby="about-heading"
+      className="relative border-b border-zinc-200 bg-zinc-50 py-12 sm:py-16"
     >
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <Reveal y={12}>
-          <div className="grid gap-7 lg:grid-cols-[0.9fr_1.6fr] lg:items-center">
+          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.6fr] lg:items-center">
             <div>
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-zinc-400">
-                Recruiter snapshot
+                Professional overview
               </p>
               <h2
-                id="recruiter-snapshot-heading"
+                id="about-heading"
                 className="mt-2 font-display text-xl font-bold tracking-tight text-zinc-900 sm:text-2xl"
               >
-                Professional profile at a glance
+                Experience, reach & current focus
               </h2>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-500">
-                {current.role} at {current.organization}. Working across MEAL, programme delivery and strategic communication.
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-600">
+                Currently working as <strong className="font-semibold text-zinc-900">{current.role}</strong> at {current.organization}, supporting the {current.project}.
               </p>
+              <p className="mt-2 text-xs text-zinc-400">{current.date}</p>
               <div className="mt-4 flex items-center gap-2 text-xs font-medium text-zinc-500">
                 <IconMapPin className="h-3.5 w-3.5 text-zinc-900" />
                 {profile.location}
@@ -73,21 +74,15 @@ export default function RecruiterSnapshot() {
         <Reveal delay={100} y={10}>
           <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-zinc-200 pt-5">
             <a
-              href="#case-studies"
+              href="#expertise"
               className="inline-flex items-center gap-2 bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-zinc-700"
             >
-              Explore case studies <IconArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-            <a
-              href="#selected-work"
-              className="inline-flex items-center gap-2 border border-zinc-300 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-900 hover:text-zinc-900"
-            >
-              Selected work <IconArrowUpRight className="h-3.5 w-3.5" />
+              Explore expertise <IconArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
               href={cvUrl || RESUME_URL}
               download
-              className="inline-flex items-center gap-2 px-2 py-2.5 text-xs font-semibold text-zinc-500 transition-colors hover:text-zinc-900"
+              className="inline-flex items-center gap-2 border border-zinc-300 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-900 hover:text-zinc-900"
             >
               <IconDownload className="h-3.5 w-3.5" /> Download CV
             </a>

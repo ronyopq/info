@@ -8,8 +8,10 @@ import { IconArrowUpRight, IconClose, IconMenu, IconMoon, IconSun } from "./icon
 
 const LINKS = [
   { label: "About", href: "#about" },
+  { label: "Expertise", href: "#expertise" },
   { label: "Experience", href: "#experience" },
-  { label: "Work", href: "#work" },
+  { label: "Work", href: "#case-studies" },
+  { label: "Background", href: "#background" },
 ];
 
 export default function Navbar() {
@@ -64,7 +66,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-5 sm:px-8"
+        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
       >
         <a href="#top" onClick={closeMenu} className="flex items-center gap-3">
           <span className="flex h-9 w-9 items-center justify-center bg-zinc-900 font-display text-sm font-bold text-white">
@@ -80,7 +82,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-5 lg:flex">
+        <ul className="hidden items-center gap-4 xl:flex">
           {LINKS.map((link) => (
             <li key={link.href}>
               <a
@@ -120,7 +122,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            className="flex h-9 w-9 items-center justify-center border border-zinc-200 bg-white text-zinc-700 lg:hidden"
+            className="flex h-9 w-9 items-center justify-center border border-zinc-200 bg-white text-zinc-700 xl:hidden"
           >
             {open ? <IconClose className="h-4 w-4" /> : <IconMenu className="h-4 w-4" />}
           </button>
@@ -131,7 +133,7 @@ export default function Navbar() {
         id="mobile-menu"
         inert={!open}
         className={cn(
-          "grid overflow-hidden border-zinc-200 bg-white transition-all duration-300 lg:hidden",
+          "grid overflow-hidden border-zinc-200 bg-white transition-all duration-300 xl:hidden",
           open ? "grid-rows-[1fr] border-t opacity-100" : "grid-rows-[0fr] opacity-0"
         )}
       >
