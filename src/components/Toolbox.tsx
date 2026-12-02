@@ -49,7 +49,7 @@ export default function Toolbox() {
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="tools-heading"
-          eyebrow="06 · Tools & thematic experience"
+          eyebrow="07 · Tools & thematic experience"
           title={
             <>
               A practical <span className="text-zinc-400">field-to-digital toolkit</span>
