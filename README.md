@@ -6,7 +6,7 @@ A responsive, accessible personal CV and professional portfolio built with React
 
 After the GitHub Pages workflow succeeds, the site will be available at:
 
-- https://ronyopq.github.io/
+- https://ronyopq.github.io/info/
 
 ## Features
 
