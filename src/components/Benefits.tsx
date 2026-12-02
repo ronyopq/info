@@ -108,7 +108,7 @@ export default function Benefits() {
             <SectionHeading
               id="experience-heading"
               align="left"
-              eyebrow="04 · Professional experience"
+              eyebrow="05 · Professional experience"
               title={
                 <>
                   A decade across <span className="text-zinc-400">field, media and brand</span>
