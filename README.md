@@ -55,3 +55,5 @@ The production output is written to `dist/`. Preview it with `npm run preview`.
 5. The workflow in `.github/workflows/deploy.yml` will build and publish the site after each push to `main`.
 
 GitHub Pages hosts static files only. This edition intentionally has no public admin panel, backend, database or visitor analytics. Portfolio updates are made in the source files and deployed through GitHub Actions.
+
+GitHub Pages source: GitHub Actions. The site is published from this repository's `main` branch.
