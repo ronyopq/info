@@ -58,7 +58,7 @@ export default function Insights() {
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-8">
         <SectionHeading
           id="insights-heading"
-          eyebrow="03 · Insights & field notes"
+          eyebrow="04 · Insights & field notes"
           title={
             <>
               Learning, evidence <span className="text-zinc-400">and stories from the field</span>
