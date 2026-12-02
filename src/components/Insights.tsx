@@ -24,8 +24,8 @@ const TYPE_LABELS: Record<PostType, string> = {
   "success-story": "Success story",
 };
 
-function postParagraphs(post: PortfolioPost | AdminCompatiblePost) {
-  return Array.isArray(post.content) ? post.content : String(post.content || "").split(/\n\s*\n/).filter(Boolean);
+function postParagraphs(post: PortfolioPost): string[] {
+  return post.content;
 }
 
 export default function Insights() {
