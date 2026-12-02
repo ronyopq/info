@@ -43,6 +43,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => () => clearTimers(), []);
 
+  useEffect(() => {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) return;
+    const themeColors: Record<Mode, string> = {
+      light: "#ffffff",
+      paper: "#f7f3ea",
+      dark: "#0e0e11",
+      midnight: "#070a12",
+    };
+    meta.content = themeColors[mode];
+  }, [mode]);
+
   const setMode = useCallback((next: Mode) => {
     if (!allowVisitorTheme) return;
     const prev = modeRef.current;
