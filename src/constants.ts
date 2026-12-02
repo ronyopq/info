@@ -11,7 +11,7 @@ export const EMAIL_HREF = `mailto:${EMAIL}?subject=${encodeURIComponent(
   "Professional opportunity — Nure Alam Siddiqi"
 )}`;
 
-export const RESUME_URL = "/nure-alam-siddiqi-cv.pdf";
+export const RESUME_URL = `${import.meta.env.BASE_URL}nure-alam-siddiqi-cv.pdf`;
 export const PROFILE_TITLE = "Nure Alam Siddiqi — MEAL, Media & Strategic Communication";
 export const PROFILE_SHARE_TEXT =
   "Development-sector professional with 10+ years of experience across MEAL, programme delivery, humanitarian response and strategic communication.";
