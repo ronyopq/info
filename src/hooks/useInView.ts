@@ -41,6 +41,10 @@ export function useCountUp(target: number, active: boolean, duration = 1700) {
 
   useEffect(() => {
     if (!active) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setValue(target);
+      return;
+    }
     let raf = 0;
     const start = performance.now();
     const tick = (now: number) => {
