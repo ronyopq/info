@@ -1,20 +1,57 @@
 # Nure Alam Siddiqi — Personal Portfolio
 
-This repository is prepared to publish the portfolio at:
+A responsive, accessible personal CV and professional portfolio built with React, TypeScript, Vite, Tailwind CSS and Three.js. The public site is a static website designed for GitHub Pages.
 
-https://ronyopq.github.io/info/
+## Live site
 
-## Deployment
+After the GitHub Pages workflow succeeds, the site will be available at:
 
-The site source will be supplied as `portfolio-source.zip` in the repository root. A GitHub Actions workflow will extract the archive, configure the Vite base path for the `/info/` project site, build the static site, and deploy it to GitHub Pages.
+- https://ronyopq.github.io/
 
-### Uploading the source
+## Features
 
-1. Review the source archive and confirm which contact details may be published publicly.
-2. Upload the approved archive to the repository root with the exact name `portfolio-source.zip`.
-3. Open **Settings → Pages** and select **GitHub Actions** as the build and deployment source if it is not already selected.
-4. The deployment workflow will run automatically after the archive is uploaded.
+- Responsive CV and portfolio sections
+- Light / dark theme toggle, plus optional Paper and Midnight themes
+- Interactive programme showcases and professional case notes
+- Accessible navigation, keyboard command palette and reduced-motion support
+- Downloadable three-page PDF CV generated during the build
+- Static, privacy-first deployment: no visitor analytics, database, server or public admin panel
 
-## Privacy
+## Tech stack
 
-This is a public repository. Anything committed here—including ZIP archives, CVs, email addresses, and phone numbers—can be downloaded by anyone. Do not upload private contact details or documents unless they are intended for public release.
+- React 19 + TypeScript
+- Vite 7 + Tailwind CSS 4
+- Three.js + React Three Fiber for the optional hero visual
+- GitHub Actions + GitHub Pages
+
+## Update portfolio content
+
+1. Edit `src/content/default-content.json`.
+2. Update the PDF content in `scripts/generate-resume.mjs` if the CV itself changes.
+3. Commit and push the changes to `main`.
+4. GitHub Actions builds and publishes the new static site.
+
+Do not add private credentials, identity documents or private reference details to this public repository. Review contact details before publishing.
+
+## Run locally
+
+Requires Node.js 22 or a compatible supported Node release.
+
+```bash
+npm ci
+node scripts/generate-resume.mjs
+npm run build
+npm run dev
+```
+
+The production output is written to `dist/`. Preview it with `npm run preview`.
+
+## GitHub Pages setup
+
+1. Create a public repository named exactly `ronyopq.github.io` under the `ronyopq` account.
+2. Upload or push this project to the repository's `main` branch.
+3. Open **Settings → Pages**.
+4. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+5. The workflow in `.github/workflows/deploy.yml` will build and publish the site after each push to `main`.
+
+GitHub Pages hosts static files only. This edition intentionally has no public admin panel, backend, database or visitor analytics. Portfolio updates are made in the source files and deployed through GitHub Actions.

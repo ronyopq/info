@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Production output
+dist/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# SQLite runtime data — never commit live content or visitor analytics
+data/*.sqlite
+data/*.sqlite-*
+data/*.db
+data/*.db-*
+
+# User-uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tmp
+scripts/_*.mjs
+
+# Editor settings
+.vscode/
+.idea/
+
+# Test artifacts
+playwright-report/
+test-results/
+coverage/
