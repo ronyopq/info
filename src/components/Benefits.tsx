@@ -4,66 +4,70 @@ import { usePortfolio } from "@/content/PortfolioProvider";
 import { RESUME_URL } from "@/constants";
 import { IconDownload } from "./icons";
 
-const SUMMARIES = [
-  "Bilingual press, advocacy content and media coordination for the Right to Food & Nutrition Project.",
-  "Field-team leadership and programme delivery across WPS, flood response and SRHR/GBV assignments.",
-  "MEAL tools, field research, reporting and shared learning across development programmes.",
-];
-
 export default function Benefits() {
   const { content, cvUrl } = usePortfolio();
   const experience = content.experience ?? [];
-  const featured = experience.slice(0, 3);
-  const earlier = experience.slice(3);
 
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="border-b border-zinc-200 py-16 sm:py-20">
-      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeading
-            id="experience-heading"
-            align="left"
-            eyebrow="Experience"
-            title={<>Selected <span className="text-zinc-400">experience</span></>}
-            description="A concise overview of recent roles. My full career history is available in the CV."
-          />
-          <Reveal delay={100} y={10}>
-            <a
-              href={cvUrl || RESUME_URL}
-              download
-              className="inline-flex shrink-0 items-center gap-2 border border-zinc-300 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-700 transition-colors hover:border-zinc-900 hover:text-zinc-900"
-            >
-              <IconDownload className="h-3.5 w-3.5" /> Full CV
-            </a>
-          </Reveal>
-        </div>
-
-        <ol className="mt-10">
-          {featured.map((item, index) => (
-            <Reveal key={item.num ?? item.organization} delay={index * 70} y={10}>
-              <li className="grid gap-2 border-t border-zinc-200 py-5 sm:grid-cols-[1fr_auto] sm:gap-8">
-                <div>
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
-                    {item.organization}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-base font-semibold leading-snug text-zinc-900 sm:text-lg">
-                    {item.role}
-                  </h3>
-                  <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-500">
-                    {SUMMARIES[index] ?? item.details?.[0]}
-                  </p>
-                </div>
-                <span className="font-mono text-[10px] text-zinc-400 sm:pt-1">{item.date}</span>
-              </li>
+    <section id="experience" aria-labelledby="experience-heading" className="relative border-t border-zinc-200 py-20 sm:py-24">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionHeading
+              id="experience-heading"
+              align="left"
+              eyebrow="Professional experience"
+              title={<>A decade across <span className="text-zinc-400">field, media and brand</span></>}
+              description="Five roles spanning development programming, MEAL, strategic communication, humanitarian response and brand management."
+            />
+            <Reveal delay={150} y={12}>
+              <a
+                href={cvUrl || RESUME_URL}
+                download
+                className="mt-7 inline-flex items-center gap-2 bg-zinc-900 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-700"
+              >
+                <IconDownload className="h-4 w-4" /> Download full CV
+              </a>
             </Reveal>
-          ))}
-        </ol>
+          </div>
 
-        {earlier.length > 0 && (
-          <p className="border-t border-zinc-200 pt-4 text-xs leading-relaxed text-zinc-500">
-            Earlier experience: {earlier.map((item) => `${item.organization} (${item.date})`).join(" · ")}.
-          </p>
-        )}
+          <ol className="divide-y divide-zinc-200 border-y border-zinc-200">
+            {experience.map((item, index) => (
+              <Reveal key={item.num ?? item.organization} delay={index * 60} y={10}>
+                <li className="py-6 sm:py-7">
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-zinc-200 font-mono text-xs font-semibold text-zinc-500">
+                      {item.num}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                        <div className="max-w-2xl">
+                          <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400">
+                            {item.organization}
+                          </p>
+                          <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-zinc-900 sm:text-xl">
+                            {item.role}
+                          </h3>
+                        </div>
+                        <span className="shrink-0 border border-zinc-200 px-2.5 py-1 font-mono text-[10px] text-zinc-500">
+                          {item.date}
+                        </span>
+                      </div>
+                      <ul className="mt-4 space-y-2">
+                        {item.details.map((detail) => (
+                          <li key={detail} className="flex gap-2.5 text-sm leading-relaxed text-zinc-500">
+                            <span aria-hidden className="mt-[0.65em] h-px w-3 shrink-0 bg-zinc-400" />
+                            <span>{detail}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
