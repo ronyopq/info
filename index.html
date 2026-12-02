@@ -35,6 +35,14 @@
         } catch (e) {}
         if (["light", "paper", "dark", "midnight"].indexOf(m) < 0) m = "light";
         document.documentElement.setAttribute("data-theme", m);
+        var themeColors = {
+          light: "#ffffff",
+          paper: "#f7f3ea",
+          dark: "#0e0e11",
+          midnight: "#070a12"
+        };
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute("content", themeColors[m]);
       })();
     </script>
     <script type="application/ld+json">
