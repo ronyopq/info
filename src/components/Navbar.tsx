@@ -181,7 +181,13 @@ export default function Navbar() {
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="group flex items-center justify-between px-4 py-3 text-base font-medium text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
+                  aria-current={active === l.href ? "location" : undefined}
+                  className={cn(
+                    "group flex items-center justify-between px-4 py-3 text-base font-medium transition-colors",
+                    active === l.href
+                      ? "bg-zinc-100 text-zinc-900"
+                      : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
+                  )}
                 >
                   <span className="transition-transform duration-300 group-hover:translate-x-1.5">
                     {l.label}
