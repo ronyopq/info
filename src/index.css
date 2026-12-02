@@ -237,8 +237,14 @@ html.theme-gliding {
 html.theme-gliding *,
 html.theme-gliding *::before,
 html.theme-gliding *::after {
-  transition-property: background-color, color, border-color, fill, stroke, opacity, transform;
+  transition-property: background-color, color, border-color, fill, stroke;
   transition-duration: 560ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.theme-gliding .theme-toggle-icon {
+  transition-property: opacity, transform;
+  transition-duration: 500ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 html {
