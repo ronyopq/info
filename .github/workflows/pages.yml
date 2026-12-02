@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "source-parts/portfolio-source-06.b64"
+      - "portfolio-source.zip"
   workflow_dispatch:
 
 permissions:
@@ -23,12 +23,11 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Reassemble portfolio source archive
+      - name: Extract portfolio source
         run: |
           set -euo pipefail
+          test -s portfolio-source.zip
           mkdir -p site
-          cat source-parts/portfolio-source-*.b64 | base64 --decode > portfolio-source.zip
-          echo "38d9fd9f45b2411f3655c0c126cdccc8a128dfeed6ba3174dec37bbf2d957edf  portfolio-source.zip" | sha256sum --check
           unzip -q portfolio-source.zip -d site
           test -s site/package.json
           test -s site/vite.config.ts
