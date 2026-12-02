@@ -139,14 +139,14 @@ export default function Navbar() {
               <IconSun
                 aria-hidden="true"
                 className={cn(
-                  "absolute h-4 w-4 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  "theme-toggle-icon absolute h-4 w-4 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   isDark ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-75 opacity-0"
                 )}
               />
               <IconMoon
                 aria-hidden="true"
                 className={cn(
-                  "absolute h-4 w-4 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                  "theme-toggle-icon absolute h-4 w-4 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   isDark ? "rotate-90 scale-75 opacity-0" : "rotate-0 scale-100 opacity-100"
                 )}
               />
