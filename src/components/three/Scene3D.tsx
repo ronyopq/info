@@ -312,18 +312,28 @@ export default function Scene3D({ className }: { className?: string }) {
   const { mode } = useTheme();
   const input = useRef<Input>({ drag: 0, x: 0, y: 0 });
   const dragging = useRef(false);
-  const [motion, setMotion] = useState(true);
+  const [motion, setMotion] = useState(
+    () => typeof window !== "undefined" && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  );
   const pal = PALETTES[mode];
 
   useEffect(() => {
-    setMotion(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setMotion(!preference.matches);
+    updateMotion();
+    preference.addEventListener("change", updateMotion);
+    return () => preference.removeEventListener("change", updateMotion);
+  }, []);
+
+  useEffect(() => {
+    if (!motion) return;
     const onMove = (e: PointerEvent) => {
       input.current.x = (e.clientX / window.innerWidth) * 2 - 1;
       input.current.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, []);
+  }, [motion]);
 
   const offset = useMemo(
     () => (typeof window !== "undefined" && window.innerWidth >= 1024 ? 2.3 : 0),
