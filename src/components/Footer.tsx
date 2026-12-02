@@ -1,6 +1,7 @@
 import AmbientText from "./AmbientText";
 import RollText from "./RollText";
 import { usePortfolio } from "@/content/PortfolioProvider";
+import { useSiteConfig } from "@/config/SiteConfigProvider";
 import { RESUME_URL } from "@/constants";
 import { IconArrowUp, IconLinkedin, IconMail, IconMapPin, IconMessage, IconPhone } from "./icons";
 
@@ -26,6 +27,7 @@ const EXPERTISE = [
 
 export default function Footer() {
   const { content, cvUrl } = usePortfolio();
+  const { config } = useSiteConfig();
   const profile = content.profile;
   const emailHref = `mailto:${profile.email}`;
   const whatsappHref = `https://wa.me/${profile.whatsappNumber}`;
